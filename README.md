@@ -1,6 +1,6 @@
 # Minecraft 思源黑体资源包
 
-用[思源黑体](https://github.com/adobe-fonts/source-han-sans)替换 Minecraft 默认字体，无需额外安装模组。支持 Minecraft Java 版 1.20.1–26.1.2。
+用[思源黑体](https://github.com/adobe-fonts/source-han-sans)替换 Minecraft 默认字体，无需额外安装模组。支持 Minecraft Java 版 1.20.1–26.3。
 
 [Modrinth 地址](https://modrinth.com/resourcepack/siyuanhei-sans)
 
@@ -12,7 +12,7 @@
 
 | 文件 | 支持的游戏版本 |
 | --- | --- |
-| `SiyuanHei-SC-MC1.20.5-26.1.2-v<version>.zip` | 1.20.5–26.1.2 |
+| `SiyuanHei-SC-MC1.20.5-26.3-v<version>.zip` | 1.20.5–26.3 |
 | `SiyuanHei-SC-MC1.20.1-1.20.4-v<version>.zip` | 1.20.1–1.20.4 |
 
 资源包使用位图图集：文字清晰、平滑，小字号下笔画更实。包约 21 MiB，图集常驻约 211 MiB 内存。
@@ -32,7 +32,7 @@ pip install -r requirements.txt
 # 一次生成两个资源包，图集只生成一次
 python tools/build_bitmap_pack.py
 
-# 可选：只构建 1.20.5–26.1.2
+# 可选：只构建 1.20.5–26.3
 python tools/build_bitmap_pack.py --target 1.20.5
 
 # 可选：只构建 1.20.1–1.20.4
@@ -41,7 +41,7 @@ python tools/build_bitmap_pack.py --target 1.20.1
 
 脚本先校验源字体、图标与 README，再把共享图集连同各目标的 `pack.mcmeta`、`default.json`、图标和许可文件打包到 `dist/`。`pack.mcmeta` 由构建脚本按目标格式范围生成，不再作为源文件维护。zip 固定了条目顺序和时间戳，同一份输入得到同一份文件，重新构建不会带来无意义的二进制改动。
 
-两个包共用图集；1.20.1–1.20.4 的字体配置省略 `filter`，1.20.5–26.1.2 使用 `filter`，并同时包含新旧资源包格式声明。
+两个包共用图集；1.20.1–1.20.4 的字体配置省略 `filter`，1.20.5–26.3 使用 `filter`，并同时包含新旧资源包格式声明。
 
 字体文件已随仓库提供；需要从官方 OTF 重新生成时运行 `python tools/make_font.py <官方 Medium OTF>`，脚本把结果写入 `assets/minecraft/font/siyuan_hei_sc.ttf`。
 

@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import NoReturn
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "1.0"
+VERSION = "1.1"
 VERSION_PLACEHOLDER = "<version>"  # README 里代替具体版本号
 DESCRIPTION = "§6思源黑体 SC§r"
 LEGACY_FORMAT_MAX = 64  # 格式 65 起使用 min_format/max_format；兼容旧版时仍须保留旧字段
@@ -41,7 +41,7 @@ class Target:
 TARGETS = {
     target.name: target
     for target in (
-        # 1.20.5–26.1.2 共用字体 filter，格式 32–84 跨新旧元数据。
+        # 1.20.5–26.3 共用字体 filter，格式 32–97 跨新旧元数据。
         Target(
             "1.20.5",
             (
@@ -62,9 +62,11 @@ TARGETS = {
                 "26.1",
                 "26.1.1",
                 "26.1.2",
+                "26.2",
+                "26.3",
             ),
             32,
-            84,
+            97,
             uniform_filter=True,
         ),
         # 1.20.1–1.20.4 的字体提供器不支持 filter（格式 15–22）

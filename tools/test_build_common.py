@@ -57,11 +57,11 @@ class PackMetaTest(unittest.TestCase):
         self.assertNotIn("min_format", meta)
         self.assertNotIn("max_format", meta)
 
-    def test_registered_1205_covers_1205_to_2612(self):
+    def test_registered_1205_covers_1205_to_263(self):
         meta = pack_meta(TARGETS["1.20.5"])["pack"]
         self.assertEqual(meta["pack_format"], 32)
-        self.assertEqual(meta["supported_formats"], {"min_inclusive": 32, "max_inclusive": 84})
-        self.assertEqual((meta["min_format"], meta["max_format"]), (32, 84))
+        self.assertEqual(meta["supported_formats"], {"min_inclusive": 32, "max_inclusive": 97})
+        self.assertEqual((meta["min_format"], meta["max_format"]), (32, 97))
 
     def test_legacy_range_uses_supported_formats(self):
         meta = pack_meta(make_target(("1.21", "1.21.8"), low=34, high=64))["pack"]
@@ -76,10 +76,10 @@ class PackMetaTest(unittest.TestCase):
         self.assertEqual((meta["min_format"], meta["max_format"]), (34, 75))
 
     def test_modern_range_drops_supported_formats(self):
-        meta = pack_meta(make_target(low=69, high=84))["pack"]
+        meta = pack_meta(make_target(low=69, high=97))["pack"]
         self.assertEqual(meta["pack_format"], 69)
         self.assertNotIn("supported_formats", meta)
-        self.assertEqual((meta["min_format"], meta["max_format"]), (69, 84))
+        self.assertEqual((meta["min_format"], meta["max_format"]), (69, 97))
 
     def test_format_range_must_not_be_reversed(self):
         with self.assertRaises(ValueError):
@@ -88,14 +88,14 @@ class PackMetaTest(unittest.TestCase):
 
 class OutputNameTest(unittest.TestCase):
     def test_registered_target_names(self):
-        self.assertEqual(output_path(TARGETS["1.20.5"]).name, f"SiyuanHei-SC-MC1.20.5-26.1.2-v{VERSION}.zip")
+        self.assertEqual(output_path(TARGETS["1.20.5"]).name, f"SiyuanHei-SC-MC1.20.5-26.3-v{VERSION}.zip")
         self.assertEqual(output_path(TARGETS["1.20.1"]).name, f"SiyuanHei-SC-MC1.20.1-1.20.4-v{VERSION}.zip")
 
     def test_label_uses_first_and_last_version(self):
-        self.assertEqual(TARGETS["1.20.5"].label, "1.20.5-26.1.2")
+        self.assertEqual(TARGETS["1.20.5"].label, "1.20.5-26.3")
 
     def test_modern_pack_includes_mc26_versions(self):
-        self.assertEqual(TARGETS["1.20.5"].versions[-3:], ("26.1", "26.1.1", "26.1.2"))
+        self.assertEqual(TARGETS["1.20.5"].versions[-2:], ("26.2", "26.3"))
         self.assertEqual(len(TARGETS), 2)
 
 
